@@ -17,13 +17,15 @@ JSON report: declared units, expected units, modelspace layer/entity counts, und
 
 Exit codes: 0 = no reported findings; 1 = findings; 2 = invalid input or read error.
 
+The report also inventories reachable local block definitions, including nested INSERT references, and lists missing definitions and skipped external references. Each definition is counted once regardless of insertion count; these are not quantities of installed items. External files are never opened. Block findings are informational in this prototype.
+
 ## Tests
 
     python -m unittest -v
 
 ## Limitations
 
-DXF only, not native DWG. Export a DXF copy first. Checks apply to top-level modelspace entities, not nested block geometry or paper space. INSUNITS is metadata and cannot prove actual physical scale. This is not a full CAD audit, repair tool, or building-code compliance checker. Test with non-confidential copies of drawings.
+DXF only, not native DWG. Export a DXF copy first. Geometry checks apply only to top-level modelspace entities; nested block definitions are inventoried but their transformed geometry is not validated. Paper space is not inspected. INSUNITS is metadata and cannot prove actual physical scale. This is not a full CAD audit, repair tool, or building-code compliance checker. Test with non-confidential copies of drawings.
 
 ## Contributing
 

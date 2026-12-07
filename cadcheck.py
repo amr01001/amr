@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 import ezdxf
+from blockcheck import inspect_blocks
 
 
 def inspect(path, expected_units=5, tolerance=1e-6):
@@ -34,7 +35,7 @@ def inspect(path, expected_units=5, tolerance=1e-6):
             issues.append({"code": "small_radius", "handle": handle, "layer": layer})
     return {"file": str(path), "insunits": units, "expected_insunits": expected_units,
             "layer_counts": dict(sorted(layers.items())), "entity_counts": dict(sorted(types.items())),
-            "issues": issues}
+            "issues": issues, "blocks": inspect_blocks(doc)}
 
 
 def main(argv=None):
