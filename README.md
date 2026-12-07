@@ -34,3 +34,7 @@ Bug reports, reproducible synthetic DXF examples and tested improvements are wel
 ## License
 
 Apache-2.0; see LICENSE.
+
+## Native AutoCAD preview
+
+Read-only AutoLISP commands for direct DWG inspection are available in [autocad/](autocad/README.md). Runtime validation is pending.
